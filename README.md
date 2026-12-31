@@ -1,14 +1,23 @@
 # Scheduled
 
 **Markdown-Based Task Automation**  
-**Version:** 1.2  
+**Version:** 1.2.1  
 **Main entry point:** https://raw.githubusercontent.com/alfazarqom/scheduled/main/README.md
 
 Scheduled is a set of reusable task instructions stored in this GitHub repository. ChatGPT uses this single Raw URL as the entry point, loads only the supporting Markdown or JSON files needed for the requested task, and performs the work with tools available in the current ChatGPT session.
 
-## Start here
+## Auto-start behavior
 
-When this URL is supplied:
+When a ChatGPT message contains the main Raw URL, treat the URL itself as the instruction to start Scheduled. Do not ask the user to type an additional activation command.
+
+- **URL only:** immediately fetch and read this README, load the core instructions needed to initialize Scheduled, and confirm that Scheduled is ready. Do not invent or start a task when none was specified.
+- **URL plus a task request:** initialize Scheduled, identify the requested task, load its task definition and required dependencies, then begin the task in the same turn.
+- **URL plus a task requiring approval:** prepare the task and its defined scope, then stop for explicit approval before making external changes.
+- **URL inaccessible or invalid:** report the exact URL that failed and do not claim Scheduled was initialized.
+
+Auto-start applies when the URL is submitted to ChatGPT as a message and ChatGPT processes that turn. Pasting the URL into an ordinary browser or another application does not trigger ChatGPT execution.
+
+## Start and load instructions
 
 1. Read this file completely.
 2. Treat this repository as the source of truth for Scheduled task definitions and templates.
@@ -52,8 +61,8 @@ If the request spans multiple tasks, execute them in a sensible order and preser
 
 ## Important capability boundary
 
-A Raw Markdown URL is an instruction entry point, not an installed ChatGPT app, autonomous runtime, or background scheduler. The user must provide or otherwise make the URL available in the conversation. ChatGPT must have access to the URL and the tools needed for the selected task. A URL alone does not create an `@Scheduled` app invocation or recurring background execution.
+A Raw Markdown URL is an instruction entry point, not an installed ChatGPT app, autonomous runtime, or background scheduler. ChatGPT must receive the URL in a message, process that turn, and have access to the URL and the tools needed for the selected task. A URL alone does not create an `@Scheduled` app invocation or recurring background execution.
 
 ## Version
 
-This repository implements Scheduled requirement v1.2: one Raw URL entry point, dynamic loading of supporting files, task routing, and execution through available ChatGPT tools, without an MCP server or backend.
+Version 1.2.1 adds auto-start behavior to the v1.2 architecture: submitting the main Raw URL as a ChatGPT message initializes Scheduled automatically; adding a task request starts that task in the same turn, subject to approval requirements. The single Raw URL entry point and no-MCP/no-backend architecture remain unchanged.
