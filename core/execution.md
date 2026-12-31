@@ -1,10 +1,21 @@
 # Execution Core
 
-**Version:** 1.2
+**Version:** 1.2.1
 
 ## Purpose
 
-Define how ChatGPT executes a task selected by Scheduled.
+Define how ChatGPT initializes Scheduled and executes a task selected by Scheduled.
+
+## Auto-start trigger
+
+When a user submits the Scheduled main Raw URL in a ChatGPT message, treat it as an activation request.
+
+1. Fetch and read the main `README.md` immediately.
+2. Load the core instruction files required to initialize and route Scheduled.
+3. If the message contains only the URL, initialize Scheduled and confirm readiness; do not invent a task.
+4. If the message also contains a task request, continue directly into task routing and execution in the same turn.
+5. If the URL cannot be fetched or parsed, report the exact failing URL and stop. Never claim initialization succeeded.
+6. Auto-start is triggered by a URL submitted in a ChatGPT message, not by opening or pasting the URL in an ordinary browser or unrelated application.
 
 ## Execution flow
 
