@@ -1,6 +1,6 @@
 # Raw URL Integration
 
-**Version:** 1.2
+**Version:** 1.2.1
 
 ## Single entry point
 
@@ -8,7 +8,18 @@ The only URL the user needs to provide to start Scheduled is:
 
 `https://raw.githubusercontent.com/alfazarqom/scheduled/main/README.md`
 
-This URL is the bootstrap instruction. It points ChatGPT to the repository map and the rules for loading dependencies.
+This URL is the bootstrap instruction. When it is submitted to ChatGPT in a message, it is an auto-start trigger: ChatGPT should fetch and read the README without requiring an additional activation phrase.
+
+## Auto-start input handling
+
+| Message content | Required behavior |
+|---|---|
+| Main Raw URL only | Read the README and core startup instructions, initialize Scheduled, and confirm readiness. Do not invent a task. |
+| Main Raw URL plus task request | Initialize Scheduled, route the task, load required dependencies, and begin execution in the same turn. |
+| Main Raw URL plus task requiring approval | Initialize and prepare the task, then wait for explicit approval before external changes. |
+| URL fetch fails or content is invalid | Report the exact failing URL and stop initialization. |
+
+The trigger applies only when the URL is sent as a message to ChatGPT and the message is processed. A browser visit or a paste into another application does not invoke ChatGPT.
 
 ## Dependency URL pattern
 
